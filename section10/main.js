@@ -93,4 +93,15 @@ items.push(3, 4);
 items.pop();
 items.unshift(-1)
 items.shift()
-console.log(items);
+
+arrayLikeObject = {
+  0: 0,
+  // 1: 1,
+  2: 2,
+  3: 3,
+  length: 4,
+};
+arrayLikeObject.__proto__[1]=1;
+Array.prototype.unshift.call(arrayLikeObject,-1);
+console.log(arrayLikeObject);
+
