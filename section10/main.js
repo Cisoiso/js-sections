@@ -96,12 +96,13 @@ items.shift()
 
 arrayLikeObject = {
   0: 0,
-  // 1: 1,
+  1: 1,
   2: 2,
   3: 3,
   length: 4,
 };
 arrayLikeObject.__proto__[1]=1;
-Array.prototype.unshift.call(arrayLikeObject,-1);
-console.log(arrayLikeObject);
+// Array.prototype.unshift.call(arrayLikeObject,-1);
+const realArray=Array.from(arrayLikeObject);
+console.log(realArray,arrayLikeObject);
 
