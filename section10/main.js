@@ -104,5 +104,71 @@ arrayLikeObject = {
 arrayLikeObject.__proto__[1]=1;
 // Array.prototype.unshift.call(arrayLikeObject,-1);
 const realArray=Array.from(arrayLikeObject);
-console.log(realArray,arrayLikeObject);
+// console.log(realArray,arrayLikeObject);
 
+items=[0,1,2];  
+items.splice(1,1);
+console.log(items);
+
+items=[0,1,2,3,4];
+items.fill(0);  
+items.fill(1,2,4);  
+console.log(items);
+
+items=[0,1,2,3,4];
+items.copyWithin(0,4,2);  
+console.log(items);
+
+items=[0,1,2,3,4];
+items.reverse();  
+console.log(items);
+
+items=[10,0,1,2,undefined];
+items.sort((a,b)=>{
+  console.log(a,b)
+  return a-b;
+});  
+// console.log(items);
+
+items=[0,1,2,3,4];
+let result =  items.slice(2,4);
+console.log(result);
+
+items=[0,1,2];
+result =  items.concat(3,4,"www");
+console.log(result);
+
+items=['a','b','c'];
+result =  items.join();
+console.log(result);
+
+items=['apple','banana','grape','banana',5];
+result =  items.indexOf('5');
+result =  items.lastIndexOf('banana');
+result =  items.includes('banana',4);
+console.log(result);
+
+items=[9,8,7];
+result =  items.map((item,index,array)=>{
+  console.log(item,index,array);
+return item*10;
+});
+console.log(result);
+
+items=[0,[2,[3,[4]]]];
+result =  items.flat(3);
+console.log(result);
+items=[0,1,2];
+result=items.map((item)=>[item,item*10]);
+result =items.flatMap((item)=>[item,item*10]);
+
+items=[0,1,2,,,3,4,5,6];
+result =  items.filter((item)=>{
+  return item %2===0;
+});
+
+items=[1,2,3];
+result=items.reduce((previousItem,item)=>{
+  return previousItem+item;
+});
+console.log(result);
