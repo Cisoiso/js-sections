@@ -22,7 +22,7 @@
 // }
 
 // ok = true && false;
-// ok = true || false;
+// ok = true || false;    
 // console.log(ok);
 
 

@@ -3,11 +3,18 @@
 // int step1(void);
 // int step2(void);
  int step3(void);
+ int step4(int a, int b, int c);
+ int step5(void);
+ int count(void);
+ int step6(void);
 
 int main(void){
     // step1();
     // step2();
-    step3();
+    //step3();
+    // step4(3,10,5);
+    step5();
+    step6();
     return 0;
 
 }
@@ -38,14 +45,59 @@ return 0;
 }
 
 int step3(void){
-    int a, total = 1;
-    printf("整数入力してください:");
-    scanf("%d",&a);
-    for(int i=1; i<=a; i++){
-        total = total*i;
+    char a[6];  
+    printf("名前を入力してください:");
+    scanf("%s",a);
+    printf("My name is %s\n",a);
 
-    }
-printf("合計: %d\n", total);
 return 0;
 }
 
+int step4(int a, int b, int c){
+    int min ,max;
+    if(a < b && a < c){
+        min = a;
+    }else if(b < a && b < c){
+        min = b;
+    }else{
+        min = c;
+    }
+    if(a > b && a > c){
+        max = a;
+    }else if(b > a && b > c){           
+        max = b;
+    }else{
+        max = c;
+    }
+    printf("最小値: %d\n", min);
+    printf("最大値: %d\n", max);
+   
+
+    return 0;
+}
+
+int step5(void){
+    int num;
+    num =count();
+    printf("%d\n",num);
+    num =count();
+    printf("%d\n",num);
+
+    return 0;
+}
+ int count(void){
+    static int count =0;
+    count++;
+    return count;
+ }
+
+ int step6(){
+    int *p;
+    int a=10;
+    p=&a;
+    *p=20;
+    printf("%d,%x\n",a,&a);
+    printf("%d,%x\n",*p,p);
+
+    return 0;
+ }
